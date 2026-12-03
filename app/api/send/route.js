@@ -14,7 +14,7 @@ export async function POST(request) {
     }
 
     const data = await resend.emails.send({
-      from: 'NGON Studios <onboarding@resend.dev>',
+      from: 'NGON Studios <contact@ngonstudios.in>',
       to: ['ngonstudios.indie@gmail.com'],
       subject: `New Contact Form Submission from ${firstName} ${lastName}`.trim(),
       replyTo: email,
