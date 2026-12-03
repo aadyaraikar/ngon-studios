@@ -30,16 +30,16 @@ export default function Footer() {
 
           {/* Right Column (Socials aligned with email) */}
           <div className="flex flex-wrap gap-6 text-lg text-zinc-300">
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="https://www.instagram.com/ngon_studios" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
               Instagram
             </a>
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="https://youtube.com/@ngon_studios" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
               YouTube
             </a>
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="https://www.linkedin.com/company/ngon-studios/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
               LinkedIn
             </a>
-            <a href="#" className="hover:text-white transition-colors">
+            <a href="https://www.artstation.com/ngonstudios" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
               ArtStation
             </a>
           </div>

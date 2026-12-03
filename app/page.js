@@ -131,7 +131,7 @@ export default function Home() {
       });
 
       // 6. Projects Animation
-      gsap.utils.toArray('.project-card').forEach((card) => {
+      gsap.utils.toArray('.project-card, .showreel-card').forEach((card) => {
         gsap.fromTo(card,
           {
             y: 100,
@@ -218,8 +218,8 @@ export default function Home() {
           muted
           loop
           playsInline
-          className='w-full h-full object-cover'
-          src="/videos/showreel (demo).mp4" />
+          className='w-full h-full object-cover scale-[1.3]'
+          src="/videos/showreel%20for%20bg.mp4" />
       </section>
 
 
@@ -255,7 +255,7 @@ export default function Home() {
             Our Showreel
           </h2>
 
-          <div className="relative w-full max-w-7xl mx-auto px-6 md:px-12 aspect-video md:aspect-21/9">
+          <div className="showreel-card opacity-0 translate-y-24 relative w-full max-w-7xl mx-auto px-6 md:px-12 aspect-video md:aspect-21/9">
             <video
               ref={showreelVideoRef}
               autoPlay
@@ -266,7 +266,7 @@ export default function Home() {
               onCanPlay={(event) => event.currentTarget.play().catch(() => {})}
               aria-label="NGON Studios showreel"
               className="w-full h-full object-cover shadow-2xl"
-              src="/videos/showreel (demo).mp4"
+              src="/videos/showreel.mp4"
             />
             <div className="absolute bottom-8 right-8 flex gap-2">
               <button
@@ -315,14 +315,14 @@ export default function Home() {
             {/* THE IMAGE CONTAINER */}
             <div className="relative w-full max-w-6xl aspect-video bg-zinc-900 overflow-hidden shadow-2xl">
               <img
-                src="/images/f1 proj.jpg"
-                alt="F1 Project Showcase"
+                src="/projects/F1/snapshots/3.jpg"
+                alt="F1 racing cinematic project showcase"
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-8 left-8 flex items-center gap-3">
                 <div className="w-[3px] h-6 bg-red-600"></div>
                 <span className="text-white text-3xl font-normal font-mono tracking-widest uppercase mt-1">
-                  Proj_Name
+                  F1
                 </span>
               </div>
             </div>
@@ -330,31 +330,7 @@ export default function Home() {
             {/* DESCRIPTION */}
             <div className="w-full max-w-6xl mt-12 mb-24">
               <p className="text-zinc-300 text-base md:text-lg max-w-4xl leading-relaxed">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
-              </p>
-            </div>
-          </div>
-
-          <div className="project-card opacity-0 translate-y-24 w-full flex flex-col items-center">
-            {/* THE IMAGE CONTAINER */}
-            <div className="relative w-full max-w-6xl aspect-video bg-zinc-900 overflow-hidden shadow-2xl">
-              <img
-                src="/images/f1 proj.jpg"
-                alt="F1 Project Showcase"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-8 left-8 flex items-center gap-3">
-                <div className="w-[3px] h-6 bg-red-600"></div>
-                <span className="text-white text-3xl font-normal font-mono tracking-widest uppercase mt-1">
-                  Proj_Name
-                </span>
-              </div>
-            </div>
-
-            {/* DESCRIPTION */}
-            <div className="w-full max-w-6xl mt-12 mb-24">
-              <p className="text-zinc-300 text-base md:text-lg max-w-4xl leading-relaxed">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+                An F1-inspired cinematic sequence in Unreal Engine. Custom assets and shot-by-shot lighting capture the speed and atmosphere of racing.
               </p>
             </div>
           </div>

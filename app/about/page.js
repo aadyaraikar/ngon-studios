@@ -65,7 +65,7 @@ export default function About() {
             </p>
             <div className="about-reveal-item flex flex-wrap gap-x-8 gap-y-2">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/ngon_studios"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
@@ -73,7 +73,7 @@ export default function About() {
                 Instagram
               </a>
               <a
-                href="https://youtube.com"
+                href="https://youtube.com/@ngon_studios"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
@@ -81,7 +81,7 @@ export default function About() {
                 YouTube
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/ngon-studios/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
@@ -89,7 +89,7 @@ export default function About() {
                 LinkedIn
               </a>
               <a
-                href="https://artstation.com"
+                href="https://www.artstation.com/ngonstudios"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
