@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import VideoControls from '@/components/VideoControls';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import projectsData from './projectData';
@@ -12,14 +13,29 @@ gsap.registerPlugin(ScrollTrigger);
 function ProjectCard({ project, onSelect }) {
   const videoRef = useRef(null);
 
-  const handleMouseEnter = () => {
+  const playPreview = () => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.play().catch(() => {});
+    video.play().catch((error) => {
+      if (error.name !== 'AbortError') {
+        console.error('Unable to play project preview:', error);
+      }
+    });
+  };
+
+  const handleMouseEnter = () => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    playPreview();
   };
 
   const handleMouseLeave = () => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -37,7 +53,7 @@ function ProjectCard({ project, onSelect }) {
       <img
         src={project.imagePath}
         alt={project.title}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 md:group-hover:scale-105"
       />
       <video
         ref={videoRef}
@@ -48,7 +64,7 @@ function ProjectCard({ project, onSelect }) {
         playsInline
         preload="metadata"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 md:group-hover:opacity-100"
       />
 
       {/* Text Overlay Layout */}
@@ -56,9 +72,6 @@ function ProjectCard({ project, onSelect }) {
         <h2 className="no-glow text-3xl font-bold text-white tracking-wide uppercase">
           {project.title}
         </h2>
-        <p className="text-sm text-zinc-300 italic mt-1">
-          {project.shortDesc}
-        </p>
       </div>
     </div>
   );
@@ -70,38 +83,6 @@ export default function Projects() {
   const modalVideoRef = useRef(null);
   const sectionRef = useRef(null);
   const selectedProject = projectsData.find(item => item.id === selectedId);
-
-  const toggleModalPlayback = () => {
-    const video = modalVideoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  };
-
-  const toggleMute = (event) => {
-    event.stopPropagation();
-    const video = modalVideoRef.current;
-    if (!video) return;
-
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
-  const toggleFullscreen = (event) => {
-    event.stopPropagation();
-    const video = modalVideoRef.current;
-    if (!video) return;
-
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else {
-      video.requestFullscreen().catch(() => {});
-    }
-  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -144,7 +125,7 @@ export default function Projects() {
         <h1 className="projects-reveal-item text-5xl md:text-7xl mb-4 tracking-tighter uppercase font-mono font-normal">
           Our Works
         </h1>
-        <p className="projects-reveal-item text-lg md:text-xl font-medium text-zinc-300">
+        <p className="projects-reveal-item text-lg md:text-xl font-medium text-[#EBEBED]">
           Check out some of our recent work.
         </p>
       </div>
@@ -200,43 +181,16 @@ export default function Projects() {
                   muted={isMuted}
                   playsInline
                   preload="auto"
-                  onClick={toggleModalPlayback}
                   onCanPlay={(event) => event.currentTarget.play().catch(() => {})}
                   className="w-full h-full object-cover shadow-2xl"
                 />
-                <div className="absolute bottom-8 right-8 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                    aria-pressed={isMuted}
-                    className="no-glow flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-white hover:text-black"
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      {isMuted ? (
-                        <>
-                          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-                          <path d="m17 9 4 6m0-6-4 6" />
-                        </>
-                      ) : (
-                        <>
-                          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-                          <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" />
-                        </>
-                      )}
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleFullscreen}
-                    aria-label="Enter fullscreen"
-                    className="no-glow flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-white hover:text-black"
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7">
-                      <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M21 16v5h-5" />
-                    </svg>
-                  </button>
-                </div>
+                <VideoControls
+                  videoRef={modalVideoRef}
+                  isMuted={isMuted}
+                  onMutedChange={setIsMuted}
+                  title={`${selectedProject.title} video`}
+                  initialVolume={0.5}
+                />
               </div>
 
               {/* Description */}
@@ -245,7 +199,7 @@ export default function Projects() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="text-lg md:text-xl text-zinc-300 leading-relaxed font-sans"
+                  className="text-lg md:text-xl text-[#EBEBED] leading-relaxed font-sans"
                 >
                   {selectedProject.longDesc}
                 </motion.p>
@@ -272,7 +226,7 @@ export default function Projects() {
                     </div>
                     <div className={index % 2 === 1 ? 'order-2 md:order-1' : ''}>
                       <h3 className="text-3xl font-mono tracking-widest uppercase mb-4 text-white">{section.title}</h3>
-                      <p className="text-zinc-400 text-lg leading-relaxed font-sans">
+                      <p className="text-[#EBEBED] text-lg leading-relaxed font-sans">
                         {section.description}
                       </p>
                     </div>
@@ -280,7 +234,7 @@ export default function Projects() {
                 ))}
 
                 {selectedProject.closingParagraph && (
-                  <p className="text-center text-xl md:text-2xl text-zinc-200 leading-relaxed max-w-4xl mx-auto pb-8">
+                  <p className="text-center text-xl md:text-2xl text-[#EBEBED] leading-relaxed max-w-4xl mx-auto pb-8">
                     {selectedProject.closingParagraph}
                   </p>
                 )}

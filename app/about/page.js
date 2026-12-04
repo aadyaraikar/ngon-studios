@@ -43,13 +43,13 @@ export default function About() {
             About Us
           </h2>
           <div className="space-y-3">
-            <p className="about-reveal-item text-zinc-400 leading-relaxed text-lg md:text-xl font-sans">
+            <p className="about-reveal-item text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans">
               NGON Studios is a multidisciplinary creative studio bringing together art, technology and storytelling to create bold visual experiences.
             </p>
-            <p className="about-reveal-item text-zinc-400 leading-relaxed text-lg md:text-xl font-sans">
+            <p className="about-reveal-item text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans">
               Working across 3D, VFX, animation, design and filmmaking, we turn ideas into worlds, stories and visuals that leave an impression. We&apos;re a collective of creators who believe in experimenting, pushing boundaries and constantly learning along the way.
             </p>
-            <p className="about-reveal-item text-zinc-400 leading-relaxed text-lg md:text-xl font-sans">
+            <p className="about-reveal-item text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans">
               From the first idea to the final frame, we&apos;re here to create what&apos;s next.
             </p>
           </div>
@@ -60,7 +60,7 @@ export default function About() {
           </h2>
 
           <div className="space-y-3">
-            <p className="about-reveal-item text-zinc-400 leading-relaxed text-lg md:text-xl font-sans">
+            <p className="about-reveal-item text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans">
               Stay connected and see what we&apos;re creating.
             </p>
             <div className="about-reveal-item flex flex-wrap gap-x-8 gap-y-2">
@@ -68,7 +68,7 @@ export default function About() {
                 href="https://www.instagram.com/ngon_studios"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
+                className="text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
               >
                 Instagram
               </a>
@@ -76,7 +76,7 @@ export default function About() {
                 href="https://youtube.com/@ngon_studios"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
+                className="text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
               >
                 YouTube
               </a>
@@ -84,7 +84,7 @@ export default function About() {
                 href="https://www.linkedin.com/company/ngon-studios/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
+                className="text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
               >
                 LinkedIn
               </a>
@@ -92,7 +92,7 @@ export default function About() {
                 href="https://www.artstation.com/ngonstudios"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
+                className="text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans transition-colors hover:text-white"
               >
                 ArtStation
               </a>

@@ -15,6 +15,7 @@ export default function Contact() {
     email: '',
     message: ''
   });
+  const [emailError, setEmailError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -57,6 +58,15 @@ export default function Contact() {
   }, []);
 
   const handleChange = (e) => {
+    if (e.target.name === 'email') {
+      const email = e.target.value.trim().toLowerCase();
+      setEmailError(
+        email === 'ngonstudios.indie@gmail.com'
+          ? 'Please enter a different email address.'
+          : ''
+      );
+    }
+
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -65,6 +75,14 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const email = formData.email.trim();
+
+    if (email.toLowerCase() === 'ngonstudios.indie@gmail.com') {
+      setEmailError('Please enter a different email address.');
+      return;
+    }
+
+    setEmailError('');
     setIsSubmitting(true);
 
     try {
@@ -73,7 +91,7 @@ export default function Contact() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ ...formData, email })
       });
 
       const data = await response.json();
@@ -104,10 +122,10 @@ export default function Contact() {
             <h2 className="contact-reveal-item text-5xl md:text-7xl font-teko text-white tracking-wide uppercase mb-4 font-normal">
             LET&apos;S CREATE SOMETHING.
             </h2>
-            <p className="contact-reveal-item text-zinc-400 leading-relaxed text-lg md:text-xl font-sans">
+            <p className="contact-reveal-item text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans">
               Have an idea, a project, or just something you want to explore?
             </p>
-            <p className="contact-reveal-item text-zinc-400 leading-relaxed text-lg md:text-xl font-sans">
+            <p className="contact-reveal-item text-[#EBEBED] leading-relaxed text-lg md:text-xl font-sans">
               We&apos;d love to hear about it. Tell us what you&apos;re working on, what you have in mind, and let&apos;s see where we can take it.
             </p>
           </div>
@@ -120,7 +138,7 @@ export default function Contact() {
                     <h3 className="text-3xl font-mono uppercase tracking-widest text-white mb-4">
                       Thank You
                     </h3>
-                    <p className="text-zinc-400 text-lg font-sans">
+                    <p className="text-[#EBEBED] text-lg font-sans">
                       Thank you for reaching out. We will get back to you shortly.
                     </p>
                   </div>
@@ -128,7 +146,7 @@ export default function Contact() {
                   <form onSubmit={handleSubmit} className="space-y-3">
                     {/* Full name */}
                     <div>
-                      <label htmlFor="firstName" className="text-lg text-zinc-300 mb-1 block italic font-sans">
+                      <label htmlFor="firstName" className="text-lg text-[#EBEBED] mb-1 block font-sans">
                         Full name*
                       </label>
                       <input
@@ -138,13 +156,13 @@ export default function Contact() {
                         required
                         value={formData.firstName}
                         onChange={handleChange}
-                        className="w-full bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3 text-white focus:outline-none focus:border-zinc-500 transition-colors font-sans"
+                        className="w-full bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3 text-[#EBEBED] focus:outline-none focus:border-zinc-500 transition-colors font-sans"
                       />
                     </div>
 
                     {/* Row 2: Email */}
                     <div>
-                      <label htmlFor="email" className="text-lg text-zinc-300 mb-1 block italic font-sans">
+                      <label htmlFor="email" className="text-lg text-[#EBEBED] mb-1 block font-sans">
                         Email*
                       </label>
                       <input
@@ -154,13 +172,20 @@ export default function Contact() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3 text-white focus:outline-none focus:border-zinc-500 transition-colors font-sans"
+                        aria-invalid={Boolean(emailError)}
+                        aria-describedby={emailError ? 'email-error' : undefined}
+                        className="w-full bg-zinc-950/80 border border-zinc-800/80 rounded-lg p-3 text-[#EBEBED] focus:outline-none focus:border-zinc-500 transition-colors font-sans"
                       />
+                      {emailError && (
+                        <p id="email-error" role="alert" className="mt-1 text-sm text-red-400">
+                          {emailError}
+                        </p>
+                      )}
                     </div>
 
                     {/* Row 3: Message */}
                     <div className="relative">
-                      <label htmlFor="message" className="text-lg text-zinc-300 mb-1 block italic font-sans">
+                      <label htmlFor="message" className="text-lg text-[#EBEBED] mb-1 block font-sans">
                         What can we help you with?*
                       </label>
                       <textarea
@@ -170,7 +195,7 @@ export default function Contact() {
                         rows={4}
                         value={formData.message}
                         onChange={handleChange}
-                        className="w-full min-h-20 bg-transparent border border-zinc-800/80 rounded-lg p-3 pr-14 text-white focus:outline-none focus:border-zinc-500 transition-colors resize-none font-sans"
+                        className="w-full min-h-20 bg-transparent border border-zinc-800/80 rounded-lg p-3 pr-14 text-[#EBEBED] focus:outline-none focus:border-zinc-500 transition-colors resize-none font-sans"
                       />
                       <button
                         type="submit"

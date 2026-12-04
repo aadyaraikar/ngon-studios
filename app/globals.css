@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #EBEBED;
 }
 
 @theme inline {
@@ -16,7 +16,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #EBEBED;
   }
 }
 
@@ -69,5 +69,12 @@ input[type="button"]:not(.no-glow):hover {
   text-shadow: none !important;
   filter: none !important;
   box-shadow: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-volume-control:hover .video-volume-slider,
+  .video-volume-control:focus-within .video-volume-slider {
+    display: flex;
+  }
 }
 
