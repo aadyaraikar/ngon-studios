@@ -10,11 +10,56 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const [isShowreelMuted, setIsShowreelMuted] = useState(false);
+  const [isShowreelLoaded, setIsShowreelLoaded] = useState(false);
+  const [isShowreelVisible, setIsShowreelVisible] = useState(false);
   const videoContainerRef = useRef(null);
+  const showreelCardRef = useRef(null);
   const showreelVideoRef = useRef(null);
   const mainRef = useRef(null);
   const hasEnteredContentRef = useRef(false);
   const isClampingScrollRef = useRef(false);
+
+  useEffect(() => {
+    const showreelCard = showreelCardRef.current;
+    if (!showreelCard) return;
+
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsShowreelLoaded(true);
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    const playbackObserver = new IntersectionObserver(
+      ([entry]) => setIsShowreelVisible(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+
+    preloadObserver.observe(showreelCard);
+    playbackObserver.observe(showreelCard);
+
+    return () => {
+      preloadObserver.disconnect();
+      playbackObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = showreelVideoRef.current;
+    if (!video || !isShowreelLoaded) return;
+
+    if (isShowreelVisible) {
+      video.play().catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Unable to play the showreel:', error);
+        }
+      });
+    } else {
+      video.pause();
+    }
+  }, [isShowreelLoaded, isShowreelVisible]);
 
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -185,6 +230,7 @@ export default function Home() {
           muted
           loop
           playsInline
+          poster="/videos/showreel-bg-poster.webp"
           className='w-full h-full object-cover scale-[1.5] md:scale-[1.3]'
           src="/videos/showreel%20for%20bg.mp4" />
       </section>
@@ -232,17 +278,20 @@ export default function Home() {
             Our Showreel
           </h2>
 
-          <div className="showreel-card opacity-0 translate-y-24 relative w-full max-w-7xl mx-auto aspect-video">
+          <div
+            ref={showreelCardRef}
+            className="showreel-card opacity-0 translate-y-24 relative w-full max-w-7xl mx-auto aspect-video"
+          >
             <video
               ref={showreelVideoRef}
-              autoPlay
               muted={isShowreelMuted}
               loop
               playsInline
-              onCanPlay={(event) => event.currentTarget.play().catch(() => {})}
+              preload="none"
+              poster="/videos/showreel-poster.webp"
               aria-label="NGON Studios showreel"
-              className="w-full h-full object-cover shadow-2xl"
-              src="/videos/showreel.mp4"
+              className="absolute inset-0 w-full h-full object-cover shadow-2xl"
+              src={isShowreelLoaded ? '/videos/showreel.mp4' : undefined}
             />
             <VideoControls
               videoRef={showreelVideoRef}
@@ -264,10 +313,12 @@ export default function Home() {
           <div className="project-card opacity-0 translate-y-24 w-full flex flex-col items-center">
             {/* THE IMAGE CONTAINER */}
             <div className="relative w-full max-w-6xl aspect-video bg-zinc-900 overflow-hidden shadow-2xl">
-              <img
+              <Image
                 src="/projects/F1/snapshots/3.jpg"
                 alt="F1 racing cinematic project showcase"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1152px"
+                className="object-cover"
               />
               <div className="absolute top-4 left-4 sm:top-8 sm:left-8 flex items-center gap-3">
                 <div className="w-[3px] h-6 bg-red-600"></div>

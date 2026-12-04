@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import VideoControls from '@/components/VideoControls';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function ProjectCard({ project, onSelect }) {
   const videoRef = useRef(null);
+  const [isPreviewReady, setIsPreviewReady] = useState(false);
 
   const playPreview = () => {
     const video = videoRef.current;
@@ -29,6 +31,10 @@ function ProjectCard({ project, onSelect }) {
 
     const video = videoRef.current;
     if (!video) return;
+
+    if (!video.hasAttribute('src')) {
+      video.src = project.summaryVideoPath;
+    }
 
     playPreview();
   };
@@ -50,21 +56,24 @@ function ProjectCard({ project, onSelect }) {
       onMouseLeave={handleMouseLeave}
       className="projects-reveal-item relative overflow-hidden rounded-lg border border-zinc-800 group cursor-pointer aspect-video"
     >
-      <img
+      <Image
         src={project.imagePath}
         alt={project.title}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 md:group-hover:scale-105"
+        fill
+        sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1280px) 30vw, 384px"
+        className="object-cover transition-transform duration-300 md:group-hover:scale-105"
       />
       <video
         ref={videoRef}
-        src={project.summaryVideoPath}
-        poster={project.imagePath}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 md:group-hover:opacity-100"
+        onCanPlay={() => setIsPreviewReady(true)}
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+          isPreviewReady ? 'opacity-0 md:group-hover:opacity-100' : 'opacity-0'
+        }`}
       />
 
       {/* Text Overlay Layout */}
@@ -217,11 +226,13 @@ export default function Projects() {
                     key={`${selectedProject.id}-${section.title}`}
                     className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
                   >
-                    <div className={index % 2 === 1 ? 'order-1 md:order-2' : ''}>
-                      <img
+                    <div className={`relative aspect-video ${index % 2 === 1 ? 'order-1 md:order-2' : ''}`}>
+                      <Image
                         src={section.imagePath}
                         alt={section.imageAlt}
-                        className="w-full aspect-video object-cover rounded-lg"
+                        fill
+                        sizes="(max-width: 767px) calc(100vw - 3rem), 50vw"
+                        className="rounded-lg object-cover"
                       />
                     </div>
                     <div className={index % 2 === 1 ? 'order-2 md:order-1' : ''}>
