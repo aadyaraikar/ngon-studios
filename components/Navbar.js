@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isProjectsPage = pathname === "/projects";
 
   const getLinkClass = (path) => {
     const isActive = pathname === path;
@@ -20,11 +19,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed left-0 w-full px-4 py-3 md:px-12 md:py-1 flex justify-between items-center z-[100] ${
-        isProjectsPage && !isMenuOpen ? "top-3" : "top-0"
-      } md:top-8 ${
-        pathname === "/" ? "md:-translate-y-full global-navbar" : "translate-y-0"
-      } ${
+      className={`fixed left-0 top-4 md:top-8 w-full px-4 py-3 md:px-12 md:py-1 flex justify-between items-center z-[100] ${
         isMenuOpen ? "bg-black" : "bg-transparent"
       }`}
     >
@@ -35,11 +30,11 @@ export default function Navbar() {
         onClick={() => setIsMenuOpen(false)}
       >
         <Image
-          src="/images/logo white.png"
+          src="/optimized/images/logo white.webp"
           alt="NGON Studios Logo"
           width={32}
           height={32}
-          className="object-contain w-auto h-8"
+          className="h-8 w-8 object-contain"
         />
         <span className="text-xl sm:text-2xl md:text-4xl tracking-tighter uppercase font-mono mt-1">
           NGON Studios
@@ -95,7 +90,7 @@ export default function Navbar() {
       {isMenuOpen && (
         <div
           id="mobile-navigation"
-          className="absolute left-0 right-0 top-full flex flex-col rounded-b-xl bg-black px-5 pt-4 pb-2 font-mono text-xl uppercase tracking-wide shadow-xl md:hidden"
+          className="absolute left-0 right-0 top-full flex flex-col items-end rounded-b-xl bg-black px-5 pt-4 pb-2 text-right font-mono text-xl uppercase tracking-wide shadow-xl md:hidden"
         >
           <Link
             href="/projects"

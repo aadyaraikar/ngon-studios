@@ -9,15 +9,29 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
-  const [isShowreelMuted, setIsShowreelMuted] = useState(false);
+  const [isShowreelMuted, setIsShowreelMuted] = useState(true);
   const [isShowreelLoaded, setIsShowreelLoaded] = useState(false);
   const [isShowreelVisible, setIsShowreelVisible] = useState(false);
+  const [isBackgroundVideoLoaded, setIsBackgroundVideoLoaded] = useState(false);
   const videoContainerRef = useRef(null);
   const showreelCardRef = useRef(null);
   const showreelVideoRef = useRef(null);
   const mainRef = useRef(null);
   const hasEnteredContentRef = useRef(false);
-  const isClampingScrollRef = useRef(false);
+
+  useEffect(() => {
+    const loadBackgroundVideo = () => setIsBackgroundVideoLoaded(true);
+
+    if ("requestIdleCallback" in window) {
+      const idleCallbackId = window.requestIdleCallback(loadBackgroundVideo, {
+        timeout: 1500,
+      });
+      return () => window.cancelIdleCallback(idleCallbackId);
+    }
+
+    const timeoutId = window.setTimeout(loadBackgroundVideo, 1000);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   useEffect(() => {
     const showreelCard = showreelCardRef.current;
@@ -72,22 +86,7 @@ export default function Home() {
         pinSpacing: false, //allows next section to slide over
       });
 
-      // 2. Navbar Reveal Animation
-      const navbar = document.querySelector('.global-navbar');
-      if (navbar) {
-        gsap.to(navbar, {
-          y: 0, // Slides it down into view
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: '#main-content',
-            start: "top 5%", // Triggers right as the dark wrapper hits the top of the screen
-            once: true, // Plays once and stays visible permanently
-          }
-        });
-      }
-
-      // 3. Hero Background Scrub (Smooth Overlay Fade-in)
+      // 2. Hero Background Scrub (Smooth Overlay Fade-in)
       gsap.set('.hero-section', { opacity: 0 });
       gsap.to('.hero-section', {
         opacity: 1,
@@ -99,7 +98,7 @@ export default function Home() {
         }
       });
 
-      // 4. Hero Timeline
+      // 3. Hero Timeline
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.hero-section',
@@ -115,7 +114,7 @@ export default function Home() {
         ease: 'power3.out'
       });
 
-      // 5. Upcoming Projects Title Animation
+      // 4. Upcoming Projects Title Animation
       gsap.from('.upcoming-title-fade', {
         opacity: 0,
         y: 80, // Increase visual travel distance (up from 20)
@@ -145,7 +144,7 @@ export default function Home() {
         }
       });
 
-      // 6. Projects Animation
+      // 5. Projects Animation
       gsap.utils.toArray('.project-card, .showreel-card').forEach((card) => {
         gsap.fromTo(card,
           {
@@ -174,44 +173,30 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const heroSection = document.getElementById('about-studio');
+    if (!heroSection) return;
+
+    const getHeroTop = () =>
+      heroSection.getBoundingClientRect().top + window.scrollY;
+
     const handleScroll = () => {
-      const heroSection = document.getElementById('about-studio');
-      if (!heroSection) {
-        return;
-      }
+      const heroTop = getHeroTop();
 
-      const heroTop = heroSection.getBoundingClientRect().top + window.scrollY;
-
-      if (window.scrollY > 10 && !hasEnteredContentRef.current) {
+      if (window.scrollY >= heroTop && !hasEnteredContentRef.current) {
         hasEnteredContentRef.current = true;
         window.history.replaceState(null, '', '/#about-studio');
       }
 
       if (hasEnteredContentRef.current && window.scrollY < heroTop) {
-        if (isClampingScrollRef.current) return;
-
-        isClampingScrollRef.current = true;
-        window.scrollTo({ top: heroTop, behavior: 'smooth' });
-        return;
-      }
-
-      if (window.scrollY >= heroTop) {
-        isClampingScrollRef.current = false;
+        window.scrollTo({ top: heroTop, behavior: 'auto' });
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     if (window.location.hash === '#about-studio' || window.location.hash === '#main-content') {
-      const element = document.getElementById('about-studio');
-      if (element) {
-        hasEnteredContentRef.current = true;
-        const elementTop = element.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({
-          top: elementTop,
-          behavior: 'auto',
-        });
-      }
+      hasEnteredContentRef.current = true;
+      window.scrollTo({ top: getHeroTop(), behavior: 'auto' });
     }
 
     return () => {
@@ -220,7 +205,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main ref={mainRef} className="relative bg-zinc-950 text-white min-h-[200vh] snap-y md:snap-mandatory">
+    <main ref={mainRef} className="relative isolate bg-zinc-950 text-white min-h-[200vh] snap-y md:snap-mandatory">
       {/*bg video*/}
       <section
         ref={videoContainerRef}
@@ -230,9 +215,11 @@ export default function Home() {
           muted
           loop
           playsInline
+          preload="none"
           poster="/videos/showreel-bg-poster.webp"
           className='w-full h-full object-cover scale-[1.5] md:scale-[1.3]'
-          src="/videos/showreel%20for%20bg.mp4" />
+          src={isBackgroundVideoLoaded ? "/optimized/videos/showreel%20for%20bg.mp4" : undefined}
+        />
       </section>
 
 
@@ -284,6 +271,7 @@ export default function Home() {
           >
             <video
               ref={showreelVideoRef}
+              autoPlay
               muted={isShowreelMuted}
               loop
               playsInline
@@ -314,7 +302,7 @@ export default function Home() {
             {/* THE IMAGE CONTAINER */}
             <div className="relative w-full max-w-6xl aspect-video bg-zinc-900 overflow-hidden shadow-2xl">
               <Image
-                src="/projects/F1/snapshots/3.jpg"
+                src="/optimized/projects/F1/snapshots/3.webp"
                 alt="F1 racing cinematic project showcase"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1152px"

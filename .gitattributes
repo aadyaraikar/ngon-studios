@@ -1,3 +1,5 @@
 public/projects/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 public/projects/**/*.mov filter=lfs diff=lfs merge=lfs -text
 public/videos/*.mp4 filter=lfs diff=lfs merge=lfs -text
+media-originals/public/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+media-originals/public/**/*.mov filter=lfs diff=lfs merge=lfs -text
