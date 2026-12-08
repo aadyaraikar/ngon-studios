@@ -161,6 +161,50 @@ export default function Home() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const heroSection = document.getElementById('about-studio');
+    if (!heroSection) return;
+
+    let heroTop = heroSection.getBoundingClientRect().top + window.scrollY;
+    let hasEnteredContent =
+      window.scrollY >= heroTop ||
+      window.location.hash === '#about-studio' ||
+      window.location.hash === '#main-content';
+    let correctionScheduled = false;
+
+    const updateHeroTop = () => {
+      heroTop = heroSection.getBoundingClientRect().top + window.scrollY;
+    };
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+
+      if (!hasEnteredContent && scrollY >= heroTop) {
+        hasEnteredContent = true;
+        window.history.replaceState(null, '', '/#about-studio');
+        return;
+      }
+
+      if (!hasEnteredContent || scrollY >= heroTop || correctionScheduled) return;
+
+      correctionScheduled = true;
+      window.requestAnimationFrame(() => {
+        if (window.scrollY < heroTop) {
+          window.scrollTo({ top: heroTop, behavior: 'auto' });
+        }
+        correctionScheduled = false;
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', updateHeroTop);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', updateHeroTop);
+    };
+  }, []);
+
   return (
     <main ref={mainRef} className="relative isolate bg-zinc-950 text-white min-h-[200vh] snap-y md:snap-mandatory">
       {/*bg video*/}
