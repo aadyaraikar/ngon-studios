@@ -13,7 +13,8 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     firstName: '',
     email: '',
-    message: ''
+    message: '',
+    website: ''
   });
   const [emailError, setEmailError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -99,7 +100,7 @@ export default function Contact() {
       if (response.ok && data.success) {
         setIsSuccess(true);
       } else {
-        alert(data.error || "Failed to send message. Please check your API key.");
+        alert(data.error || "Something went wrong. Please try again.");
       }
     } catch (error) {
       console.error("Form submission error:", error);
@@ -144,6 +145,16 @@ export default function Contact() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-3">
+                    <input
+                      type="text"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] h-px w-px"
+                    />
                     {/* Full name */}
                     <div>
                       <label htmlFor="firstName" className="text-lg text-[#EBEBED] mb-1 block font-sans">
