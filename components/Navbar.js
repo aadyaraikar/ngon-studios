@@ -18,11 +18,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav
-      className={`fixed left-0 top-4 md:top-8 w-full px-4 py-3 md:px-12 md:py-1 flex justify-between items-center z-[100] ${
-        isMenuOpen ? "bg-black" : "bg-transparent"
-      }`}
-    >
+    <nav className="fixed left-0 top-4 md:top-8 w-full px-4 py-3 md:px-12 md:py-1 flex justify-between items-center z-[100]">
       {/* Logo group */}
       <Link
         href="/#about-studio"
@@ -90,7 +86,7 @@ export default function Navbar() {
       {isMenuOpen && (
         <div
           id="mobile-navigation"
-          className="absolute left-0 right-0 top-full flex flex-col items-end rounded-b-xl bg-black px-5 pt-4 pb-2 text-right font-mono text-xl uppercase tracking-wide shadow-xl md:hidden"
+          className="absolute left-0 right-0 top-full flex flex-col items-end px-5 pt-4 pb-2 text-right font-mono text-xl uppercase tracking-wide md:hidden"
         >
           <Link
             href="/projects"

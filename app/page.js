@@ -13,11 +13,9 @@ export default function Home() {
   const [isShowreelLoaded, setIsShowreelLoaded] = useState(false);
   const [isShowreelVisible, setIsShowreelVisible] = useState(false);
   const [isBackgroundVideoLoaded, setIsBackgroundVideoLoaded] = useState(false);
-  const videoContainerRef = useRef(null);
   const showreelCardRef = useRef(null);
   const showreelVideoRef = useRef(null);
   const mainRef = useRef(null);
-  const hasEnteredContentRef = useRef(false);
 
   useEffect(() => {
     const loadBackgroundVideo = () => setIsBackgroundVideoLoaded(true);
@@ -77,16 +75,7 @@ export default function Home() {
 
   useEffect(() => {
     let ctx = gsap.context(() => {
-      // 1. Existing pinned video
-      ScrollTrigger.create({
-        trigger: videoContainerRef.current,
-        start: 'top top',
-        end: '+=200%', //keeps it pinned
-        pin: true,
-        pinSpacing: false, //allows next section to slide over
-      });
-
-      // 2. Hero Background Scrub (Smooth Overlay Fade-in)
+      // 1. Hero Background Scrub (Smooth Overlay Fade-in)
       gsap.set('.hero-section', { opacity: 0 });
       gsap.to('.hero-section', {
         opacity: 1,
@@ -98,7 +87,7 @@ export default function Home() {
         }
       });
 
-      // 3. Hero Timeline
+      // 2. Hero Timeline
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.hero-section',
@@ -114,7 +103,7 @@ export default function Home() {
         ease: 'power3.out'
       });
 
-      // 4. Upcoming Projects Title Animation
+      // 3. Upcoming Projects Title Animation
       gsap.from('.upcoming-title-fade', {
         opacity: 0,
         y: 80, // Increase visual travel distance (up from 20)
@@ -144,7 +133,7 @@ export default function Home() {
         }
       });
 
-      // 5. Projects Animation
+      // 4. Projects Animation
       gsap.utils.toArray('.project-card, .showreel-card').forEach((card) => {
         gsap.fromTo(card,
           {
@@ -172,55 +161,23 @@ export default function Home() {
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const heroSection = document.getElementById('about-studio');
-    if (!heroSection) return;
-
-    const getHeroTop = () =>
-      heroSection.getBoundingClientRect().top + window.scrollY;
-
-    const handleScroll = () => {
-      const heroTop = getHeroTop();
-
-      if (window.scrollY >= heroTop && !hasEnteredContentRef.current) {
-        hasEnteredContentRef.current = true;
-        window.history.replaceState(null, '', '/#about-studio');
-      }
-
-      if (hasEnteredContentRef.current && window.scrollY < heroTop) {
-        window.scrollTo({ top: heroTop, behavior: 'auto' });
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    if (window.location.hash === '#about-studio' || window.location.hash === '#main-content') {
-      hasEnteredContentRef.current = true;
-      window.scrollTo({ top: getHeroTop(), behavior: 'auto' });
-    }
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
   return (
     <main ref={mainRef} className="relative isolate bg-zinc-950 text-white min-h-[200vh] snap-y md:snap-mandatory">
       {/*bg video*/}
-      <section
-        ref={videoContainerRef}
-        className="h-[100svh] md:h-screen w-full absolute top-0 left-0 z-0 overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster="/videos/showreel-bg-poster.webp"
-          className='w-full h-full object-cover scale-[1.5] md:scale-[1.3]'
-          src={isBackgroundVideoLoaded ? "/optimized/videos/showreel%20for%20bg.mp4" : undefined}
-        />
-      </section>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[200svh] md:h-[200vh]">
+        <section className="sticky top-0 h-[100svh] md:h-screen w-full overflow-hidden">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            poster="/videos/showreel-bg-poster.webp"
+            className='w-full h-full object-cover scale-[1.5] md:scale-[1.3]'
+            src={isBackgroundVideoLoaded ? "/optimized/videos/showreel%20for%20bg.mp4" : undefined}
+          />
+        </section>
+      </div>
 
 
       {/*hero section - space to see the video*/}
